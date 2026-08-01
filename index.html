@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Dharna Singh</title>
+<meta name="description" content="Not everyone enters your life... Some become the reason your heart smiles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Poppins:wght@200;300;400;500;600&family=Tenor+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#4fd8ff"/>
+        <stop offset="100%" stop-color="#9a5cff"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ambient cursor glow -->
+  <div id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ambient floating particles, visible across the whole page -->
+  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- ============ INTRO SEQUENCE ============ -->
+  <div id="intro-overlay" aria-hidden="true">
+    <canvas id="intro-particles"></canvas>
+    <div class="heartbeat-pulse"></div>
+    <svg id="heart-svg" viewBox="0 0 32 29" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="heartGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#7dd8ff"/>
+          <stop offset="55%" stop-color="#8a5cff"/>
+          <stop offset="100%" stop-color="#c9a6ff"/>
+        </linearGradient>
+      </defs>
+      <path id="heart-path"
+        d="M16 28.2C16 28.2 1.6 19.3 1.6 9.8C1.6 4.6 5.6 1.6 9.7 1.6C13 1.6 15 3.7 16 6C17 3.7 19 1.6 22.3 1.6C26.4 1.6 30.4 4.6 30.4 9.8C30.4 19.3 16 28.2 16 28.2Z"
+        fill="none" stroke="url(#heartGradient)" stroke-width="0.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <div id="burst-container"></div>
+  </div>
+
+  <!-- ============ MAIN PAGE ============ -->
+  <main id="page">
+
+    <!-- HERO -->
+    <section id="hero" class="section hero">
+      <div class="aurora aurora-hero" aria-hidden="true"></div>
+      <div class="hero-content" id="hero-content">
+        <h1 class="name-reveal" id="name-reveal">
+          <span class="glass-letters">Dharna&nbsp;Singh</span>
+        </h1>
+        <p class="hero-subtitle">
+          Not everyone enters your life...<br>
+          <em>Some become the reason your heart smiles.</em>
+        </p>
+        <button id="explore-btn" class="explore-btn" type="button">
+          <span>✨ Explore</span>
+        </button>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section about-section">
+      <div class="aurora aurora-purple" aria-hidden="true"></div>
+      <div class="section-inner reveal-up">
+        <span class="eyebrow">Who I Am</span>
+        <h2 class="section-title">About&nbsp;Me</h2>
+        <div class="glass-card about-card">
+          <p id="typing-text" class="typing-text"><span id="typing-cursor">|</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section skills-section">
+      <div class="aurora aurora-blue" aria-hidden="true"></div>
+      <div class="section-inner reveal-up">
+        <span class="eyebrow">The Craft</span>
+        <h2 class="section-title">Skills</h2>
+        <div class="skills-grid">
+
+          <div class="skill-item" data-percent="95">
+            <svg class="skill-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="skill-value">0<span>%</span></div>
+            <div class="skill-name">HTML</div>
+          </div>
+
+          <div class="skill-item" data-percent="90">
+            <svg class="skill-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="skill-value">0<span>%</span></div>
+            <div class="skill-name">CSS</div>
+          </div>
+
+          <div class="skill-item" data-percent="85">
+            <svg class="skill-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="skill-value">0<span>%</span></div>
+            <div class="skill-name">JavaScript</div>
+          </div>
+
+          <div class="skill-item" data-percent="98">
+            <svg class="skill-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="skill-value">0<span>%</span></div>
+            <div class="skill-name">Creativity</div>
+          </div>
+
+          <div class="skill-item" data-percent="93">
+            <svg class="skill-ring" viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="52"></circle>
+              <circle class="ring-fg" cx="60" cy="60" r="52"></circle>
+            </svg>
+            <div class="skill-value">0<span>%</span></div>
+            <div class="skill-name">Problem&nbsp;Solving</div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section id="quote" class="section quote-section">
+      <div class="aurora aurora-purple" aria-hidden="true"></div>
+      <p class="quote-text reveal-up">The best stories begin with a single hello.</p>
+    </section>
+
+    <!-- GALAXY -->
+    <section id="galaxy" class="section galaxy-section">
+      <canvas id="galaxy-canvas"></canvas>
+      <div class="nebula" aria-hidden="true"></div>
+      <div class="galaxy-label reveal-up">
+        <span class="eyebrow">Wander</span>
+        <h2 class="section-title">Interactive&nbsp;Galaxy</h2>
+        <p class="galaxy-sub">Move your cursor. Every star remembers where you've been.</p>
+      </div>
+    </section>
+
+    <!-- MEMORY WALL -->
+    <section id="memories" class="section memories-section">
+      <div class="aurora aurora-blue" aria-hidden="true"></div>
+      <div class="section-inner reveal-up">
+        <span class="eyebrow">Keepsakes</span>
+        <h2 class="section-title">Memory&nbsp;Wall</h2>
+        <div class="polaroid-wall">
+          <div class="polaroid" style="--r:-7deg; --d:0.02s;">
+            <div class="polaroid-photo grad-1"></div>
+            <div class="polaroid-caption">A random Tuesday</div>
+          </div>
+          <div class="polaroid" style="--r:5deg; --d:0.12s;">
+            <div class="polaroid-photo grad-2"></div>
+            <div class="polaroid-caption">The first hello</div>
+          </div>
+          <div class="polaroid" style="--r:-4deg; --d:0.22s;">
+            <div class="polaroid-photo grad-3"></div>
+            <div class="polaroid-caption">Late night calls</div>
+          </div>
+          <div class="polaroid" style="--r:8deg; --d:0.32s;">
+            <div class="polaroid-photo grad-4"></div>
+            <div class="polaroid-caption">That inside joke</div>
+          </div>
+          <div class="polaroid" style="--r:-9deg; --d:0.42s;">
+            <div class="polaroid-photo grad-5"></div>
+            <div class="polaroid-caption">Rainy afternoons</div>
+          </div>
+          <div class="polaroid" style="--r:6deg; --d:0.52s;">
+            <div class="polaroid-photo grad-6"></div>
+            <div class="polaroid-caption">Still here</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section id="final" class="section final-section">
+      <div class="moon" aria-hidden="true"></div>
+      <div class="stars-static" aria-hidden="true"></div>
+      <p class="final-text reveal-up">
+        Some people leave footprints on the road...<br>
+        Some leave them in the heart.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <span>Designed with <span class="footer-heart">❤</span> by Dharna Singh</span>
+    </footer>
+
+  </main>
+
+<script src="script.js"></script>
+</body>
+</html>
